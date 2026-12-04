@@ -3,6 +3,11 @@ from django.db import models
 
 
 class Conta(models.Model):
+    TIPOS = [
+        ("corrente", "Conta corrente"),
+        ("poupanca", "Poupança"),
+        ("investimento", "Investimento"),
+    ]
     titular = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,

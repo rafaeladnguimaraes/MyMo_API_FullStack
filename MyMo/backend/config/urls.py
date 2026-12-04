@@ -6,9 +6,11 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from apps.contas.views import ContaViewSet
 from apps.usuarios.views import PerfilView, RegistroView
+from apps.transacoes.views import TransacaoViewSet
 
 router = DefaultRouter()
 router.register("contas", ContaViewSet, basename="conta")
+router.register("transacoes", TransacaoViewSet, basename="transacao")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
