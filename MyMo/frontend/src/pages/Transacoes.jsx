@@ -19,6 +19,7 @@ const MESES = [
 
 const FILTROS_INICIAIS = { tipo: '', mes: '', ano: '', categoria: '' };
 
+// formulário vazio, com a data de hoje
 function formVazio() {
   return {
     conta: '',
@@ -157,6 +158,16 @@ export default function Transacoes() {
     return conta ? `${conta.banco} - ${conta.numero}` : 'Conta removida';
   }
 
+  // busca as contas de novo para pegar o saldo atualizado pelo backend
+  async function atualizarContas() {
+    try {
+      const lista = await getContas();
+      setContas(lista);
+    } catch {
+      // se falhar, mantém as contas que já estavam na tela
+    }
+  }
+
   function abrirNova() {
     setEditando(null);
     setForm({ ...formVazio(), conta: contas.length === 1 ? String(contas[0].id) : '' });
@@ -219,6 +230,8 @@ export default function Transacoes() {
       setModalAberto(false);
       // recarrega a lista respeitando os filtros atuais
       setVersao((v) => v + 1);
+      // o saldo da conta mudou no backend
+      atualizarContas();
     } catch (err) {
       setErrosForm(extrairErros(err));
     } finally {
@@ -233,6 +246,8 @@ export default function Transacoes() {
     try {
       await excluirTransacao(t.id);
       setTransacoes(transacoes.filter((x) => x.id !== t.id));
+      // o saldo da conta mudou no backend
+      atualizarContas();
     } catch {
       window.alert('Não foi possível excluir a transação');
     }
