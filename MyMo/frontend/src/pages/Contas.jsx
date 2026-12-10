@@ -6,6 +6,7 @@ import {
   excluirConta,
 } from '../services/contaService';
 import formatCurrency from '../utils/formatCurrency';
+import ModalConfirmacao from '../components/ModalConfirmacao'; // NOVO IMPORT
 
 const TIPOS = [
   { value: 'corrente', label: 'Conta corrente' },
@@ -46,17 +47,18 @@ export default function Contas() {
   const [carregando, setCarregando] = useState(true);
   const [erroLista, setErroLista] = useState('');
 
-  // controle do modal
   const [modalAberto, setModalAberto] = useState(false);
-  const [contaEditando, setContaEditando] = useState(null); // null = nova conta
+  const [contaEditando, setContaEditando] = useState(null);
   const [form, setForm] = useState(FORM_VAZIO);
   const [errosForm, setErrosForm] = useState([]);
   const [salvando, setSalvando] = useState(false);
 
-  // busca as contas ao abrir a tela
+  // NOVOS ESTADOS PARA O MODAL DE EXCLUSÃO
+  const [contaExcluindo, setContaExcluindo] = useState(null);
+  const [excluindo, setExcluindo] = useState(false);
+
   useEffect(() => {
     let ativo = true;
-
     async function carregar() {
       try {
         const lista = await getContas();
@@ -67,11 +69,8 @@ export default function Contas() {
         if (ativo) setCarregando(false);
       }
     }
-
     carregar();
-    return () => {
-      ativo = false;
-    };
+    return () => { ativo = false; };
   }, []);
 
   function abrirNova() {
@@ -143,17 +142,23 @@ export default function Contas() {
     }
   }
 
-  async function handleExcluir(conta) {
-    const confirmou = window.confirm(
-      `Excluir a conta ${conta.banco} - ${conta.numero}? As transações dessa conta também serão excluídas.`
-    );
-    if (!confirmou) return;
+  // ALTERADO: Agora só abre o modal de confirmação
+  function handleExcluir(conta) {
+    setContaExcluindo(conta);
+  }
 
+  // NOVO: Função que realmente exclui
+  async function confirmarExclusao() {
+    if (!contaExcluindo) return;
+    setExcluindo(true);
     try {
-      await excluirConta(conta.id);
-      setContas(contas.filter((c) => c.id !== conta.id));
+      await excluirConta(contaExcluindo.id);
+      setContas(contas.filter((c) => c.id !== contaExcluindo.id));
+      setContaExcluindo(null);
     } catch {
       window.alert('Não foi possível excluir a conta');
+    } finally {
+      setExcluindo(false);
     }
   }
 
@@ -173,7 +178,6 @@ export default function Contas() {
         <p className="dashboard-vazio">Nenhuma conta cadastrada ainda</p>
       )}
 
-      {/* lista de contas em cards */}
       <section className="contas-grid">
         {contas.map((conta) => (
           <article key={conta.id} className="conta-card">
@@ -183,8 +187,7 @@ export default function Contas() {
             </header>
 
             <p className="conta-dados">
-              Agência <strong>{conta.agencia}</strong> • Conta{' '}
-              <strong>{conta.numero}</strong>
+              Agência <strong>{conta.agencia}</strong> • Conta <strong>{conta.numero}</strong>
             </p>
 
             <div className="conta-valores">
@@ -218,116 +221,64 @@ export default function Contas() {
         ))}
       </section>
 
-      {/* modal de nova conta / edição */}
       {modalAberto && (
         <div className="modal-fundo" onClick={fecharModal}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h2 className="modal-titulo">
-              {contaEditando ? 'Editar conta' : 'Nova conta'}
-            </h2>
-
+            <h2 className="modal-titulo">{contaEditando ? 'Editar conta' : 'Nova conta'}</h2>
             <form onSubmit={handleSubmit} className="modal-form">
               {errosForm.length > 0 && (
                 <div className="auth-error">
-                  {errosForm.map((msg) => (
-                    <p key={msg}>{msg}</p>
-                  ))}
+                  {errosForm.map((msg) => <p key={msg}>{msg}</p>)}
                 </div>
               )}
-
               <label htmlFor="banco">Banco</label>
-              <input
-                id="banco"
-                name="banco"
-                type="text"
-                value={form.banco}
-                onChange={handleChange}
-                placeholder="ex: nubank"
-                maxLength={100} 
-                required
-              />
-
+              <input id="banco" name="banco" type="text" value={form.banco} onChange={handleChange} placeholder="ex: nubank" maxLength={100} required />
+              
               <label htmlFor="tipo">Tipo</label>
               <select id="tipo" name="tipo" value={form.tipo} onChange={handleChange}>
-                {TIPOS.map((t) => (
-                  <option key={t.value} value={t.value}>
-                    {t.label}
-                  </option>
-                ))}
+                {TIPOS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
               </select>
 
               <div className="modal-linha">
                 <div>
                   <label htmlFor="agencia">Agência</label>
-                  <input
-                    id="agencia"
-                    name="agencia"
-                    type="text"
-                    value={form.agencia}
-                    onChange={handleChange}
-                    maxLength={20}
-                    required
-                  />
+                  <input id="agencia" name="agencia" type="text" value={form.agencia} onChange={handleChange} maxLength={20} required />
                 </div>
                 <div>
                   <label htmlFor="numero">Número</label>
-                  <input
-                    id="numero"
-                    name="numero"
-                    type="text"
-                    value={form.numero}
-                    onChange={handleChange}
-                    maxLength={30}
-                    required
-                  />
+                  <input id="numero" name="numero" type="text" value={form.numero} onChange={handleChange} maxLength={30} required />
                 </div>
               </div>
 
               <div className="modal-linha">
                 <div>
                   <label htmlFor="saldo">Saldo (R$)</label>
-                  <input
-                    id="saldo"
-                    name="saldo"
-                    type="number"
-                    step="0.01"
-                    value={form.saldo}
-                    onChange={handleChange}
-                    required
-                  />
+                  <input id="saldo" name="saldo" type="number" step="0.01" value={form.saldo} onChange={handleChange} required />
                 </div>
                 <div>
                   <label htmlFor="limite">Limite (R$)</label>
-                  <input
-                    id="limite"
-                    name="limite"
-                    type="number"
-                    step="0.01"
-                    min="0" 
-                    value={form.limite}
-                    onChange={handleChange}
-                    required
-                  />
+                  <input id="limite" name="limite" type="number" step="0.01" min="0" value={form.limite} onChange={handleChange} required />
                 </div>
               </div>
 
               <div className="modal-botoes">
-                <button
-                  type="button"
-                  className="btn btn-secundario"
-                  onClick={fecharModal}
-                  disabled={salvando}
-                >
-                  Cancelar
-                </button>
-                <button type="submit" className="btn btn-primario" disabled={salvando}>
-                  {salvando ? 'Salvando...' : 'Salvar'}
-                </button>
+                <button type="button" className="btn btn-secundario" onClick={fecharModal} disabled={salvando}>Cancelar</button>
+                <button type="submit" className="btn btn-primario" disabled={salvando}>{salvando ? 'Salvando...' : 'Salvar'}</button>
               </div>
             </form>
           </div>
         </div>
       )}
+
+      {/* Modal*/}
+      <ModalConfirmacao 
+        aberto={!!contaExcluindo}
+        titulo="Excluir conta"
+        mensagem={`Tem certeza que deseja excluir a conta ${contaExcluindo?.banco}? As transações dessa conta também serão excluídas.`}
+        onConfirmar={confirmarExclusao}
+        onCancelar={() => setContaExcluindo(null)}
+        carregando={excluindo}
+      />
     </div>
   );
 }
