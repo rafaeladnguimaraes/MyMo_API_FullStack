@@ -7,6 +7,7 @@ const links = [
   { to: '/contas', label: 'Contas', icone: '🏦' },
   { to: '/transacoes', label: 'Transações', icone: '💸' },
   { to: '/planejamento', label: 'Planejamento', icone: '🎯' },
+  { to: '/transferencias', label: 'Transferências', icone: '🚀' }, // <-- NOVO LINK AQUI
 ];
 
 export default function Sidebar({ aberta, onFechar }) {
