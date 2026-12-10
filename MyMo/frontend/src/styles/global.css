@@ -783,3 +783,153 @@ body {
   width: 100%;
   height: 300px;
 }
+
+/* seções da tela de planejamento */
+.secao {
+  margin-bottom: 28px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.secao-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.secao-titulo {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+}
+
+.secao-cabecalho .secao-titulo {
+  margin: 0;
+}
+
+/* seletor de mês e ano */
+.periodo {
+  display: flex;
+  gap: 8px;
+}
+
+.periodo select {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  outline: none;
+}
+
+.periodo select:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.resumo-atualizando {
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.card-teto {
+  border-left-color: #f59e0b;
+}
+
+/* alertas de status */
+.alerta {
+  margin-top: 16px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.alerta-erro {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.alerta-ok {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.alerta-parabens {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.alerta-info {
+  color: var(--cor-primaria-escura);
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+/* progresso da meta */
+.meta {
+  margin-top: 16px;
+}
+
+.meta-texto {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.meta-texto strong {
+  color: var(--cor-texto);
+}
+
+.meta-barra {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meta-barra-preenchida {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+
+/* formulário de configuração */
+.plan-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.plan-mensagem {
+  margin: 0 0 16px;
+}
+
+.plan-botoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .secao {
+    padding: 18px;
+  }
+
+  .plan-botoes .btn {
+    width: 100%;
+  }
+}
