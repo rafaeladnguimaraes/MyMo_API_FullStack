@@ -32,4 +32,6 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     # pluggy 
     path("api/pluggy/", include("apps.integracoes.pluggy.urls")),
+    #transferencias
+    path("api/transferencias/", include("apps.transferencias.urls")),
 ]
