@@ -151,6 +151,6 @@ Filtros disponíveis em /api/transacoes/: tipo (RECEITA ou DESPESA), categoria, 
 
 Deploy
 
-Frontend: A preencher após o deploy
+Frontend: https://mymo-api-fullstack.pages.dev/login
 
 Backend: A preencher após o deploy
