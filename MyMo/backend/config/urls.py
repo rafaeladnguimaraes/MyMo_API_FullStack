@@ -7,6 +7,8 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from apps.contas.views import ContaViewSet
 from apps.usuarios.views import PerfilView, RegistroView
 from apps.transacoes.views import TransacaoViewSet
+from apps.financeiro.views import PlanejamentoView, ResumoMensalView
+
 
 router = DefaultRouter()
 router.register("contas", ContaViewSet, basename="conta")
@@ -20,6 +22,9 @@ urlpatterns = [
     path("api/auth/refresh/", TokenRefreshView.as_view(), name="refresh"),
     # perfil
     path("api/usuarios/me/", PerfilView.as_view(), name="perfil"),
+    # planejamento financeiro
+    path("api/financeiro/", PlanejamentoView.as_view(), name="planejamento"),
+    path("api/financeiro/resumo/", ResumoMensalView.as_view(), name="resumo"),
     # contas (e os próximos recursos registrados no router)
     path("api/", include(router.urls)),
     # documentação da API
