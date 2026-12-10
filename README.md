@@ -4,8 +4,8 @@ Projeto final da disciplina de **Programação Full Stack**.
 
 ## Integrantes
 
-- Leandro
-- Rafaela
+- Leandro La Roque
+- Rafaela Guimarães
 
 ## Sobre o projeto
 
