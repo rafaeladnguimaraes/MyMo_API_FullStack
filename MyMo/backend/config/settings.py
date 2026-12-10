@@ -118,3 +118,8 @@ SPECTACULAR_SETTINGS = {
 CORS_ALLOWED_ORIGINS = os.getenv(
     "CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000"
 ).split(",")
+
+# Pluggy
+PLUGGY_API_URL = os.getenv("PLUGGY_API_URL", "https://api.pluggy.ai")
+PLUGGY_CLIENT_ID = os.getenv("PLUGGY_CLIENT_ID", "")
+PLUGGY_CLIENT_SECRET = os.getenv("PLUGGY_CLIENT_SECRET", "")
